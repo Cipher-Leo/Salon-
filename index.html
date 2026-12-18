@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUXE BEAUTY SALON | Where Beauty Meets Elegance</title>
+<meta name="description" content="Luxury hair and beauty care. Braids, wigs, makeup, nails and more.">
+<style>
+:root{--choc:#3E2418;--choc2:#5A3825;--nude:#E3CDB5;--cream:#FBF5EC;--gold:#C9A45C;--caramel:#B98355}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--cream);color:var(--choc);font:16px/1.7 system-ui,-apple-system,sans-serif}
+h1,h2,h3,.logo{font-family:Georgia,'Times New Roman',serif}
+a{color:inherit}
+img{max-width:100%;display:block}
+
+.top{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:12px 5%;background:var(--choc);color:var(--cream)}
+.logo{font-size:1.4rem;font-weight:700;letter-spacing:2px;text-decoration:none;color:var(--gold)}
+.logo span{font-size:.65rem;letter-spacing:3px;color:var(--nude);display:block;margin-top:-6px}
+#menuBtn{display:none;background:none;border:0;color:var(--gold);font-size:1.8rem;cursor:pointer}
+#menu{display:flex;gap:22px;align-items:center}
+#menu a{text-decoration:none;font-size:.92rem;transition:color .2s}
+#menu a:hover{color:var(--gold)}
+.navbtn{background:var(--gold);color:var(--choc);padding:8px 18px;border-radius:30px;font-weight:700}
+#menu .navbtn:hover{color:var(--choc);background:var(--nude)}
+
+.eyebrow{color:var(--caramel);letter-spacing:3px;text-transform:uppercase;font-size:.8rem;font-weight:700}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;padding:70px 5%;min-height:88vh;background:radial-gradient(circle at 85% 20%,#C9A45C44,transparent 50%),linear-gradient(135deg,var(--choc),var(--choc2));color:var(--cream)}
+.hero h1{font-size:clamp(2.4rem,6vw,4.4rem);line-height:1.1;margin:14px 0 18px;color:var(--cream)}
+.hero p{max-width:520px;color:var(--nude)}
+.hero .eyebrow{color:var(--gold)}
+.btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--gold),#E4C887);color:var(--choc);border:0;border-radius:40px;padding:14px 30px;font:700 1rem system-ui;text-decoration:none;cursor:pointer;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 22px #0004}
+.btn.ghost{background:none;border:2px solid var(--gold);color:var(--gold)}
+.btn.wa{background:#25D366;color:#fff;margin-top:8px}
+.hero-img{height:min(62vh,540px);border-radius:200px 200px 24px 24px;border:3px solid var(--gold)}
+
+section{padding:80px 5%}
+section.alt{background:var(--nude)}
+h2{text-align:center;font-size:clamp(1.8rem,4vw,2.8rem);color:var(--choc)}
+h2.left{text-align:left;margin:6px 0 16px}
+h2::after{content:"";display:block;width:60px;height:3px;background:var(--gold);margin:12px auto 0}
+h2.left::after{margin:12px 0 0}
+.sub{text-align:center;color:var(--choc2);margin:12px 0 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px;max-width:1200px;margin:auto}
+
+.ph{position:relative;overflow:hidden;border-radius:20px;background:linear-gradient(135deg,var(--caramel),var(--choc2));display:grid;place-items:center}
+.ph::after{content:attr(data-label);color:var(--nude);font:700 1.1rem Georgia,serif;text-align:center;padding:14px;letter-spacing:1px}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;transition:transform .6s}
+.ph:hover img{transform:scale(1.08)}
+.tall{height:480px}
+
+.card{background:var(--cream);border-radius:20px;overflow:hidden;box-shadow:0 8px 24px #3E24181f;transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 16px 34px #3E241838}
+.card .ph{height:260px;border-radius:0;cursor:zoom-in}
+.card .body{padding:18px 20px 22px}
+.card h3{font-size:1.2rem;margin-bottom:4px}
+.card p{font-size:.92rem;color:var(--choc2)}
+.price{color:var(--caramel);font-weight:800;margin-top:10px;font-size:1.1rem}
+.gal .ph{height:260px;cursor:zoom-in;border:2px solid transparent;transition:border-color .3s}
+.gal .ph:hover{border-color:var(--gold)}
+.gal .cap{position:absolute;left:0;right:0;bottom:0;z-index:3;background:linear-gradient(transparent,#000a);color:#fff;padding:26px 14px 10px;font-size:.88rem}
+
+.about{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;max-width:1100px;margin:auto}
+.about p{margin-bottom:14px}
+.ticks{list-style:none;padding:0}
+.ticks li{padding-left:28px;position:relative;margin:8px 0}
+.ticks li::before{content:"✦";position:absolute;left:0;color:var(--gold)}
+
+.form{max-width:760px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:18px;background:var(--cream);padding:34px;border-radius:24px;box-shadow:0 12px 34px #3E241826}
+.form label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.9rem}
+.form .full{grid-column:1/-1}
+input,select,textarea{padding:13px 14px;border:1.5px solid var(--nude);border-radius:12px;background:#fff;font:inherit;color:var(--choc)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px #C9A45C33}
+.err{color:#B3261E;font-weight:500;min-height:1em}
+input.bad,select.bad{border-color:#B3261E}
+.confirm{max-width:640px;margin:auto;background:var(--choc);color:var(--cream);padding:40px;border-radius:24px;text-align:center;border:2px solid var(--gold)}
+.confirm h3{color:var(--gold);font-size:1.7rem;margin-bottom:10px}
+.confirm p{margin:6px 0}
+.confirm .btn{margin-top:20px}
+
+.stars{color:var(--gold);letter-spacing:3px;font-size:1.1rem}
+.rev{padding:26px}
+.rev p{font-style:italic;margin:10px 0}
+.rev b{color:var(--caramel)}
+
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:40px;max-width:1000px;margin:40px auto 0}
+.contact p{margin-bottom:16px}
+.map{min-height:300px;border-radius:20px;background:repeating-linear-gradient(45deg,var(--nude),var(--nude) 14px,#EBDAC6 14px,#EBDAC6 28px);display:grid;place-items:center;text-align:center;font-weight:700;border:2px dashed var(--caramel)}
+
+footer{background:var(--choc);color:var(--nude);text-align:center;padding:50px 5%;display:grid;gap:12px;justify-items:center}
+footer .links a{text-decoration:none}
+footer .links a:hover{color:var(--gold)}
+.social{display:flex;gap:12px}
+.social a{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold);display:grid;place-items:center;text-decoration:none;font-weight:800;font-size:.8rem;transition:background .25s,color .25s}
+.social a:hover{background:var(--gold);color:var(--choc)}
+.small{font-size:.8rem;opacity:.7}
+
+#lightbox{position:fixed;inset:0;z-index:100;background:#000d;display:grid;place-items:center;align-content:center;gap:12px;padding:20px}
+#lightbox[hidden]{display:none}
+#lbImg{max-height:80vh;border-radius:14px;border:2px solid var(--gold)}
+#lbCap{color:var(--cream);font-family:Georgia,serif}
+#lbClose{position:absolute;top:18px;right:22px;background:var(--gold);border:0;border-radius:50%;width:42px;height:42px;font-size:1.1rem;cursor:pointer}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}
+.reveal.show{opacity:1;transform:none}
+
+@media(max-width:820px){
+  #menuBtn{display:block}
+  #menu{position:absolute;top:100%;left:0;right:0;background:var(--choc);flex-direction:column;padding:20px;gap:16px;display:none;border-top:1px solid var(--gold)}
+  #menu.open{display:flex}
+  .hero,.about,.contact{grid-template-columns:1fr}
+  .hero{min-height:auto;padding-top:50px}
+  .hero-img{height:380px}
+  .form{grid-template-columns:1fr;padding:22px}
+  section{padding:60px 5%}
+  .tall{height:340px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="logo" href="#home">LUXE <span>BEAUTY SALON</span></a>
+  <button id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+  <nav id="menu">
+    <a href="#home">Home</a>
+    <a href="#hairstyles">Hairstyles</a>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
+    <a class="navbtn" href="#booking">Book Now</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-text reveal">
+    <p class="eyebrow">LUXE BEAUTY SALON</p>
+    <h1>Where Beauty Meets Elegance.</h1>
+    <p>Discover your beauty, express your style and experience luxury hair and beauty care.</p>
+    <div class="btns">
+      <a class="btn" href="#booking">Book an Appointment</a>
+      <a class="btn ghost" href="#hairstyles">Explore Our Hairstyles</a>
+    </div>
+  </div>
+  <div class="hero-img ph reveal" data-label="LUXE">
+    <img src="images/hero.jpg" alt="Woman with a gorgeous hairstyle">
+  </div>
+</section>
+
+<section id="hairstyles">
+  <h2 class="reveal">Our Hairstyles</h2>
+  <p class="sub">Tap any style to view it larger.</p>
+  <div class="grid" id="hairGrid"></div>
+</section>
+
+<section id="services" class="alt">
+  <h2 class="reveal">Our Services</h2>
+  <p class="sub">Sample prices. Final price depends on style, length and extras.</p>
+  <div class="grid" id="serviceGrid"></div>
+</section>
+
+<section id="about">
+  <div class="about">
+    <div class="ph tall reveal" data-label="Our Salon" data-zoom>
+      <img src="images/salon.jpg" alt="Stylish salon interior">
+    </div>
+    <div class="reveal">
+      <p class="eyebrow">About Us</p>
+      <h2 class="left">Beauty, done with passion.</h2>
+      <p>At LUXE BEAUTY SALON, every visit is an experience. Our trained stylists and beauty experts combine creativity, skill and premium products to bring your vision to life.</p>
+      <p>We are dedicated to quality in every detail, creativity in every style, and your complete satisfaction. From knotless braids to bridal glam, we treat every client like our only client.</p>
+      <ul class="ticks">
+        <li>Experienced, professional stylists</li>
+        <li>Premium, skin-safe products</li>
+        <li>Clean, relaxing, luxurious space</li>
+        <li>Your satisfaction, guaranteed</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="booking" class="alt">
+  <h2 class="reveal">Book an Appointment</h2>
+  <p class="sub">Fill in the form and we will confirm your booking.</p>
+  <form id="bookForm" class="form" novalidate>
+    <label>Full name
+      <input id="fName" type="text" placeholder="Your full name">
+      <small class="err"></small>
+    </label>
+    <label>Phone number
+      <input id="fPhone" type="tel" placeholder="e.g. 08012345678">
+      <small class="err"></small>
+    </label>
+    <label>Email address
+      <input id="fEmail" type="email" placeholder="you@example.com">
+      <small class="err"></small>
+    </label>
+    <label>Hairstyle or service
+      <select id="fService"></select>
+      <small class="err"></small>
+    </label>
+    <label>Preferred date
+      <input id="fDate" type="date">
+      <small class="err"></small>
+    </label>
+    <label>Preferred time
+      <select id="fTime"></select>
+      <small class="err"></small>
+    </label>
+    <label class="full">Additional information
+      <textarea id="fNote" rows="3" placeholder="Hair length, colour, special requests..."></textarea>
+    </label>
+    <button class="btn full" type="submit">Confirm Booking</button>
+  </form>
+  <div id="confirm" class="confirm" hidden></div>
+</section>
+
+<section id="gallery">
+  <h2 class="reveal">Photo Gallery</h2>
+  <p class="sub">Transformations, nails, makeup and happy clients.</p>
+  <div class="grid gal" id="galGrid"></div>
+</section>
+
+<section id="reviews" class="alt">
+  <h2 class="reveal">What Our Clients Say</h2>
+  <p class="sub">Sample testimonials</p>
+  <div class="grid" id="revGrid"></div>
+</section>
+
+<section id="contact">
+  <h2 class="reveal">Contact Us</h2>
+  <div class="contact">
+    <div class="reveal">
+      <p><b>Address:</b><br>12 Placeholder Street, Your City, Nigeria</p>
+      <p><b>Phone:</b><br>+234 800 000 0000</p>
+      <p><b>Email:</b><br>hello@luxebeautysalon.example</p>
+      <p><b>Opening hours:</b><br>Mon – Sat: 9:00 AM – 7:00 PM<br>Sunday: 12:00 PM – 6:00 PM</p>
+      <a class="btn wa" href="https://wa.me/2348000000000?text=Hello%20LUXE%20BEAUTY%20SALON%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener">Chat on WhatsApp</a>
+    </div>
+    <div class="map reveal">Google Maps goes here<br><small>Replace this box with your map embed</small></div>
+  </div>
+</section>
+
+<footer>
+  <a class="logo" href="#home">LUXE <span>BEAUTY SALON</span></a>
+  <p class="links"><a href="#hairstyles">Hairstyles</a> · <a href="#services">Services</a> · <a href="#booking">Book</a> · <a href="#gallery">Gallery</a> · <a href="#contact">Contact</a></p>
+  <p>+234 800 000 0000 · hello@luxebeautysalon.example</p>
+  <p class="social"><a href="#" aria-label="Instagram">IG</a><a href="#" aria-label="Facebook">FB</a><a href="#" aria-label="TikTok">TT</a><a href="#" aria-label="X">X</a></p>
+  <p class="small">© 2026 LUXE BEAUTY SALON. All rights reserved.</p>
+</footer>
+
+<div id="lightbox" hidden>
+  <button id="lbClose" aria-label="Close">✕</button>
+  <img id="lbImg" alt="">
+  <p id="lbCap"></p>
+</div>
+
+<script>
+const IMG = "images/";
+
+const HAIR = [
+  ["knotless-braids","Knotless Braids","Lightweight, seamless braids that feel natural."],
+  ["box-braids","Box Braids","Classic square-parted braids, timeless and versatile."],
+  ["ghana-weaving","Ghana Weaving","Neat, sculpted raised patterns with a bold look."],
+  ["cornrows","Cornrows","Clean straight-back or creative patterned rows."],
+  ["boho-braids","Boho Braids","Free-flowing curls blended into soft braids."],
+  ["fulani-braids","Fulani Braids","Stylish braids with beads and a centre feature."],
+  ["butterfly-locs","Butterfly Locs","Soft, textured locs with a trendy wavy finish."],
+  ["faux-locs","Faux Locs","Locs look without the commitment."],
+  ["wig-installation","Wig Installation","Flawless, natural-looking wig fitting."],
+  ["bone-straight","Bone Straight","Sleek, silky straight hair with brilliant shine."],
+  ["curly-styles","Curly Hairstyles","Bouncy, defined curls full of life."],
+  ["pixie-cut","Pixie Cut","Short, chic and effortlessly bold."],
+  ["bob-hairstyle","Bob Hairstyle","A sharp, elegant bob for any occasion."],
+  ["ponytail","Ponytail Styles","From sleek high ponytails to bouncy styles."],
+  ["bridal-hair","Bridal Hairstyles","Romantic, camera-ready looks for your big day."],
+  ["natural-hair","Natural Hairstyles","Celebrate and care for your natural texture."]
+];
+
+const SERV = [
+  ["braiding","Hair Braiding","Knotless, box, Fulani and more.","From ₦15,000"],
+  ["wash-treatment","Hair Washing & Treatment","Deep cleanse, conditioning and scalp care.","From ₦8,000"],
+  ["cut-styling","Haircuts & Styling","Precision cuts and styling for every occasion.","From ₦6,000"],
+  ["colouring","Hair Colouring","Rich colour, highlights and professional toning.","From ₦25,000"],
+  ["wig-install","Wig Installation","Secure, natural fitting and styling.","From ₦10,000"],
+  ["revamp","Hair Revamping","Give your old wig or hair a fresh new look.","From ₦12,000"],
+  ["manicure","Manicure","Shaping, care and polish for beautiful hands.","From ₦7,000"],
+  ["pedicure","Pedicure","Relaxing foot care and flawless polish.","From ₦9,000"],
+  ["makeup","Professional Makeup","Glam for weddings, shoots and events.","From ₦30,000"],
+  ["lashes","Eyelash Extensions","Full, fluttery lashes that last.","From ₦15,000"],
+  ["facial","Facial Treatments","Glow-boosting, skin-loving facials.","From ₦20,000"]
+];
+
+const GAL = [
+  ["hair-1","Fresh braids"],["hair-2","Sleek styling"],
+  ["transform-1","Before & after"],["transform-2","Hair transformation"],
+  ["salon-1","Our salon"],["salon-2","Styling stations"],
+  ["nails-1","Nail design"],["nails-2","Gel nails"],
+  ["makeup-1","Bridal makeup"],["makeup-2","Glam makeup"],
+  ["client-1","Happy client"],["client-2","Another happy client"]
+];
+
+const REV = [
+  ["Amaka O.",5,"My knotless braids were neat, light and lasted for weeks. I got compliments everywhere!"],
+  ["Tola A.",5,"The makeup for my engagement was perfect. Professional, friendly and on time."],
+  ["Chisom E.",4,"Loved my wig installation. It looked so natural. Will be back!"],
+  ["Bisi K.",5,"Clean salon, lovely staff and a facial that left my skin glowing."]
+];
+
+const $ = id => document.getElementById(id);
+
+const pic = (file, label, zoom) =>
+  `<div class="ph" data-label="${label}" ${zoom ? "data-zoom" : ""}><img src="${IMG}${file}.jpg" alt="${label}" loading="lazy"></div>`;
+
+$("hairGrid").innerHTML = HAIR.map(h =>
+  `<article class="card reveal">${pic("hair/" + h[0], h[1], true)}<div class="body"><h3>${h[1]}</h3><p>${h[2]}</p></div></article>`).join("");
+
+$("serviceGrid").innerHTML = SERV.map(s =>
+  `<article class="card reveal">${pic("services/" + s[0], s[1], true)}<div class="body"><h3>${s[1]}</h3><p>${s[2]}</p><div class="price">${s[3]}</div></div></article>`).join("");
+
+$("galGrid").innerHTML = GAL.map(g =>
+  `<div class="reveal" style="position:relative">${pic("gallery/" + g[0], g[1], true).replace("</div>", `<span class="cap">${g[1]}</span></div>`)}</div>`).join("");
+
+$("revGrid").innerHTML = REV.map(r =>
+  `<article class="card rev reveal"><div class="stars">${"★".repeat(r[1])}${"☆".repeat(5 - r[1])}</div><p>“${r[2]}”</p><b>${r[0]}</b><br><small>Sample testimonial</small></article>`).join("");
+
+function checkImages() {
+  document.querySelectorAll(".ph img").forEach(img => {
+    const drop = () => { img.parentElement.removeAttribute("data-zoom"); img.remove(); };
+    img.addEventListener("error", drop);
+    if (img.complete && img.naturalWidth === 0) drop();
+  });
+}
+checkImages();
+
+const menu = $("menu"), btn = $("menuBtn");
+btn.onclick = () => {
+  const open = menu.classList.toggle("open");
+  btn.setAttribute("aria-expanded", open);
+  btn.textContent = open ? "✕" : "☰";
+};
+menu.addEventListener("click", e => {
+  if (e.target.tagName === "A") { menu.classList.remove("open"); btn.textContent = "☰"; btn.setAttribute("aria-expanded", "false"); }
+});
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add("show"); io.unobserve(en.target); } });
+}, { threshold: .12 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+const lb = $("lightbox");
+document.addEventListener("click", e => {
+  const box = e.target.closest("[data-zoom]");
+  if (!box) return;
+  const img = box.querySelector("img");
+  if (!img) return;
+  $("lbImg").src = img.src;
+  $("lbImg").alt = img.alt;
+  $("lbCap").textContent = img.alt;
+  lb.hidden = false;
+});
+lb.addEventListener("click", e => { if (e.target === lb || e.target.id === "lbClose") lb.hidden = true; });
+document.addEventListener("keydown", e => { if (e.key === "Escape") lb.hidden = true; });
+
+$("fService").innerHTML = `<option value="">Select a hairstyle or service</option>` +
+  `<optgroup label="Hairstyles">${HAIR.map(h => `<option>${h[1]}</option>`).join("")}</optgroup>` +
+  `<optgroup label="Services">${SERV.map(s => `<option>${s[1]}</option>`).join("")}</optgroup>`;
+
+const times = ["9:00 AM","10:00 AM","11:00 AM","12:00 PM","1:00 PM","2:00 PM","3:00 PM","4:00 PM","5:00 PM","6:00 PM"];
+$("fTime").innerHTML = `<option value="">Select a time</option>` + times.map(t => `<option>${t}</option>`).join("");
+
+const today = new Date();
+$("fDate").min = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().split("T")[0];
+
+function flag(id, msg) {
+  const el = $(id);
+  el.classList.toggle("bad", !!msg);
+  el.parentElement.querySelector(".err").textContent = msg || "";
+  return !msg;
+}
+
+$("bookForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = $("fName").value.trim(), phone = $("fPhone").value.trim(), email = $("fEmail").value.trim();
+  const service = $("fService").value, date = $("fDate").value, time = $("fTime").value;
+
+  const ok = [
+    flag("fName", name.length < 2 ? "Please enter your full name." : ""),
+    flag("fPhone", /^\+?[\d\s-]{8,15}$/.test(phone) ? "" : "Enter a valid phone number."),
+    flag("fEmail", /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? "" : "Enter a valid email address."),
+    flag("fService", service ? "" : "Please choose a style or service."),
+    flag("fDate", !date ? "Please pick a date." : date < $("fDate").min ? "Date can’t be in the past." : ""),
+    flag("fTime", time ? "" : "Please pick a time.")
+  ].every(Boolean);
+  if (!ok) return;
+
+  const note = $("fNote").value.trim();
+  const box = $("confirm");
+  box.innerHTML = `<h3>Booking Received ✨</h3>
+    <p>Thank you, <b></b>! Your request has been received.</p>
+    <p class="d1"></p><p class="d2"></p>
+    <p>We will contact you shortly to confirm your appointment.</p>
+    <button class="btn" id="again">Book Another</button>`;
+  box.querySelector("b").textContent = name.split(" ")[0];
+  box.querySelector(".d1").textContent = `${service} · ${date} at ${time}`;
+  box.querySelector(".d2").textContent = `We’ll reach you on ${phone}` + (note ? ` · Note: ${note}` : "");
+  $("bookForm").hidden = true;
+  box.hidden = false;
+  box.scrollIntoView({ behavior: "smooth", block: "center" });
+  $("again").onclick = () => { $("bookForm").reset(); box.hidden = true; $("bookForm").hidden = false; };
+});
+</script>
+</body>
+</html>
